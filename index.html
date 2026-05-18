@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EventHub | Discover Events</title>
+    <meta
+      name="description"
+      content="EventHub is a responsive event management website for exploring, searching, filtering, and registering for events."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="EventHub home">
+        <span class="brand-mark" aria-hidden="true">EH</span>
+        <span>EventHub</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Switch theme">
+        <span aria-hidden="true">Dark</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero page-section" id="home">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Your city, your next experience</p>
+          <h1>Discover events worth showing up for.</h1>
+          <p>
+            Explore conferences, concerts, workshops, exhibitions, and community meetups in one
+            polished event discovery platform.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#events">Explore events</a>
+            <a class="button secondary" href="#calendar">Open calendar</a>
+          </div>
+        </div>
+        <aside class="hero-feature reveal" aria-label="Featured event">
+          <span>Featured</span>
+          <h2>Design Future Summit</h2>
+          <p>June 12, 2026 - Grand Convention Center</p>
+          <button class="button primary" type="button" data-detail="design-future-summit">
+            View details
+          </button>
+        </aside>
+      </section>
+
+      <section class="stats" aria-label="EventHub statistics">
+        <div>
+          <strong>120+</strong>
+          <span>curated events</span>
+        </div>
+        <div>
+          <strong>18</strong>
+          <span>active categories</span>
+        </div>
+        <div>
+          <strong>42K</strong>
+          <span>monthly attendees</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Trending now</p>
+          <h2>Popular events people are booking this week.</h2>
+        </div>
+        <div class="event-grid" id="featured-events" aria-live="polite"></div>
+      </section>
+
+      <section class="section events-section page-section" id="events">
+        <div class="section-heading">
+          <p class="eyebrow">Event listing</p>
+          <h2>Search, filter, and switch views instantly.</h2>
+        </div>
+
+        <div class="toolbar" aria-label="Event filters">
+          <label class="search-field">
+            <span class="sr-only">Search events</span>
+            <input id="search-input" type="search" placeholder="Search by event, venue, or organizer">
+          </label>
+
+          <div class="category-filters" id="category-filters" aria-label="Filter by category"></div>
+
+          <div class="view-switcher" aria-label="Choose event view">
+            <button class="view-button is-active" type="button" data-view="grid">Grid</button>
+            <button class="view-button" type="button" data-view="timeline">Timeline</button>
+            <button class="view-button" type="button" data-view="calendar">Calendar</button>
+          </div>
+        </div>
+
+        <div id="events-output" class="event-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>No events match your search.</p>
+      </section>
+
+      <section class="section calendar-section page-section" id="calendar">
+        <div class="section-heading">
+          <p class="eyebrow">Calendar view</p>
+          <h2>Plan your month around the events that matter.</h2>
+        </div>
+        <div class="calendar-board" id="calendar-board" aria-label="June 2026 event calendar"></div>
+      </section>
+
+      <section class="section contact page-section" id="contact">
+        <div>
+          <p class="eyebrow">Host with us</p>
+          <h2>List your next event on EventHub.</h2>
+          <p>
+            Share your event details and our team will help turn it into a clean, discoverable
+            listing for attendees across every device.
+          </p>
+        </div>
+        <form class="host-form">
+          <label>
+            Organizer name
+            <input type="text" name="organizer" placeholder="Brightline Events" required>
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="events@example.com" required>
+          </label>
+          <label>
+            Event idea
+            <textarea name="message" rows="4" placeholder="Tell us about the event"></textarea>
+          </label>
+          <button class="button primary" type="submit">Submit event</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <dialog class="event-dialog" id="event-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Close event details">x</button>
+      <img id="dialog-image" src="" alt="">
+      <div class="dialog-body">
+        <p class="eyebrow" id="dialog-category"></p>
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-description"></p>
+        <dl class="event-meta">
+          <div>
+            <dt>Date</dt>
+            <dd id="dialog-date"></dd>
+          </div>
+          <div>
+            <dt>Venue</dt>
+            <dd id="dialog-venue"></dd>
+          </div>
+          <div>
+            <dt>Organizer</dt>
+            <dd id="dialog-organizer"></dd>
+          </div>
+        </dl>
+        <div class="registration-panel">
+          <strong id="dialog-price"></strong>
+          <button class="button primary" type="button">Register now</button>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <p>EventHub</p>
+      <a href="mailto:hello@eventhub.example">hello@eventhub.example</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
